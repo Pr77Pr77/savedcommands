@@ -76,7 +76,7 @@ public class ShareCommandsSelectionScreen extends SavedCommandsScreen {
     }
 
     @Override
-    public void extractRenderState(@NonNull GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+    public void extractRenderState(@NonNull GuiGraphicsExtractor context) {
         int textWidth = this.font.width(title);
         context.text(
                 this.font,
@@ -86,7 +86,7 @@ public class ShareCommandsSelectionScreen extends SavedCommandsScreen {
                 0xFFFFFFFF,
                 false
         );
-        super.extractRenderState(context, mouseX, mouseY, delta);
+        super.extractRenderState(context);
     }
 
     protected class ShareCommandList extends CommandList {
@@ -121,15 +121,15 @@ public class ShareCommandsSelectionScreen extends SavedCommandsScreen {
             }
 
             @Override
-            public void extractContent(@NonNull GuiGraphicsExtractor context, int mouseX, int mouseY, boolean hovered, float deltaTicks) {
-                super.extractContent(context, mouseX, mouseY, hovered, deltaTicks);
+            public void extractContent(@NonNull GuiGraphicsExtractor context, boolean hovered) {
+                super.extractContent(context, hovered);
 
                 checkbox.setPosition(getContentX() + getContentWidth() - 30, getContentY() + (getContentHeight() - 17) / 2);
-                checkbox.extractContents(context, mouseX, mouseY, deltaTicks);
+                checkbox.extractContents(context);
             }
 
             @Override
-            protected void buttonExtractActions(@NonNull GuiGraphicsExtractor context, int mouseX, int mouseY, boolean hovered, float deltaTicks) {
+            protected void buttonExtractActions(@NonNull GuiGraphicsExtractor context, boolean hovered) {
                 if (hovered) {
                     context.requestCursor(CursorTypes.POINTING_HAND);
                 }

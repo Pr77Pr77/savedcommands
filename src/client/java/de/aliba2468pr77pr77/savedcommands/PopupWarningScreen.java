@@ -32,8 +32,8 @@ public class PopupWarningScreen extends PopupScreen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor ctx, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(ctx, mouseX, mouseY, delta);
+    public void extractRenderState(GuiGraphicsExtractor ctx) {
+        super.extractRenderState(ctx);
 
         int textWidth = this.font.width(message);
         ctx.text(

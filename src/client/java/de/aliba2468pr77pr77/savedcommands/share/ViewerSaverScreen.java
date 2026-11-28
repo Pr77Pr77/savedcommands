@@ -4,6 +4,7 @@ import de.aliba2468pr77pr77.savedcommands.*;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.ContainerObjectSelectionList;
 import net.minecraft.client.gui.components.PlayerFaceExtractor;
@@ -11,7 +12,6 @@ import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.multiplayer.PlayerInfo;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.PlayerSkin;
@@ -193,7 +193,7 @@ public class ViewerSaverScreen extends PopupScreen {
             }
 
             @Override
-            public void extractContent(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
+            public void extractContent(@NonNull GuiGraphicsExtractor graphics, boolean hovered) {
             }
 
             @Override
@@ -215,7 +215,7 @@ public class ViewerSaverScreen extends PopupScreen {
             }
 
             @Override
-            public void extractContent(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
+            public void extractContent(@NonNull GuiGraphicsExtractor graphics, boolean hovered) {
                 Supplier<PlayerSkin> skinGetter = player::getSkin;
                 PlayerFaceExtractor.extractRenderState(graphics, skinGetter.get(), getContentX() + 4, getContentY() + (getContentHeight() - 24) / 2, 24);
                 graphics.text(minecraft.font, Component.literal(player.getProfile().name()).withStyle(ChatFormatting.BOLD), getContentX() + 4 + 24 + 4, getContentY() + (getContentHeight() - 8) / 2, 0xFFFFFFFF);
@@ -235,8 +235,8 @@ public class ViewerSaverScreen extends PopupScreen {
             }
 
             @Override
-            public void extractContent(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
-                graphics.blit(RenderPipelines.GUI_TEXTURED, Identifier.fromNamespaceAndPath(MOD_ID, "textures/gui/unknown-player.png"), getContentX() + 4, getContentY() + (getContentHeight() - 24) / 2, 0, 0, 24, 24, 24, 24);
+            public void extractContent(@NonNull GuiGraphicsExtractor graphics, boolean hovered) {
+                graphics.blit(GuiPipeline.TEXTURED, Identifier.fromNamespaceAndPath(MOD_ID, "textures/gui/unknown-player.png"), getContentX() + 4, getContentY() + (getContentHeight() - 24) / 2, 0, 0, 24, 24, 24, 24);
                 graphics.text(minecraft.font, player, getContentX() + 4 + 24 + 4, getContentY() + (getContentHeight() - 8) / 2, 0xFFFFFFFF);
             }
 
@@ -307,7 +307,7 @@ public class ViewerSaverScreen extends PopupScreen {
                     SavedCommandsClient.sharingManager.receivedCommandsByPlayerName.remove(playerName);
                     if (SavedCommandsClient.sharingManager.receivedCommandsByPlayerName.isEmpty()) {
                         if (minecraft.gui.screen() instanceof ViewerSaverScreen viewerSaverScreen) {
-                            if(viewerSaverScreen.parent instanceof SavedCommandsScreen savedCommandsScreen){
+                            if (viewerSaverScreen.parent instanceof SavedCommandsScreen savedCommandsScreen) {
                                 savedCommandsScreen.removeNotificationButton();
                             }
                             minecraft.gui.setScreen(viewerSaverScreen.parent);
@@ -365,7 +365,7 @@ public class ViewerSaverScreen extends PopupScreen {
             }
 
             @Override
-            public void extractContent(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
+            public void extractContent(@NonNull GuiGraphicsExtractor graphics, boolean hovered) {
                 graphics.fill(getContentX(), getContentY(), getContentX() + getContentWidth(), getContentY() + getContentHeight(), 0x10FFFFFF);
 
                 int textX = getContentX() + 4;
@@ -384,7 +384,7 @@ public class ViewerSaverScreen extends PopupScreen {
                     graphics.text(minecraft.font, Component.literal(shortenTextIfNeeded(command.command, getWidth() - 90, ChatFormatting.RESET)), textX, textY, 0xFFBBBBBB, true);
                 }
 
-                graphics.blit(RenderPipelines.GUI_TEXTURED, Identifier.fromNamespaceAndPath(MOD_ID,
+                graphics.blit(GuiPipeline.TEXTURED, Identifier.fromNamespaceAndPath(MOD_ID,
                         switch (matchResult) {
                             case NONE -> "textures/gui/non-existent.png";
                             case SIMILAR -> "textures/gui/maybe-existent.png";
@@ -392,16 +392,16 @@ public class ViewerSaverScreen extends PopupScreen {
                         }), getContentX() + getContentWidth() - 30 * 4, getContentY() + (getContentHeight() - 20) / 2, 0, 0, 20, 20, 20, 20);
 
                 saveButton.setPosition(getContentX() + getContentWidth() - 30 * 3, getContentY() + (getContentHeight() - 20) / 2);
-                saveButton.extractRenderState(graphics, mouseX, mouseY, a);
+                saveButton.extractRenderState(graphics);
 
                 editButton.setPosition(getContentX() + getContentWidth() - 30 * 2, getContentY() + (getContentHeight() - 20) / 2);
-                editButton.extractRenderState(graphics, mouseX, mouseY, a);
+                editButton.extractRenderState(graphics);
 
                 deleteButton.setPosition(getContentX() + getContentWidth() - 30, getContentY() + (getContentHeight() - 20) / 2);
-                deleteButton.extractRenderState(graphics, mouseX, mouseY, a);
+                deleteButton.extractRenderState(graphics);
 
-                if (mouseX >= getContentX() + getContentWidth() - 30 * 4 && mouseX <= getContentX() + getContentWidth() - 30 * 4 + 20 &&
-                        mouseY >= getContentY() + (getContentHeight() - 20) / 2 && mouseY <= getContentY() + (getContentHeight() - 20) / 2 + 20) { // Existing graphic hovered
+                if (graphics.mouseX() >= getContentX() + getContentWidth() - 30 * 4 && graphics.mouseX() <= getContentX() + getContentWidth() - 30 * 4 + 20 &&
+                        graphics.mouseY() >= getContentY() + (getContentHeight() - 20) / 2 && graphics.mouseY() <= getContentY() + (getContentHeight() - 20) / 2 + 20) { // Existing graphic hovered
                     graphics.setTooltipForNextFrame(
                             switch (matchResult) {
                                 case NONE ->
@@ -411,7 +411,7 @@ public class ViewerSaverScreen extends PopupScreen {
                                         Component.translatable("screen.savedcommands.share.existingstatus.maybe.line2", similarCommand.getKey().name != null ? similarCommand.getKey().name : similarCommand.getKey().command).getVisualOrderText());
                                 case EXACT ->
                                         List.of(Component.translatable("screen.savedcommands.share.existingstatus.exact").getVisualOrderText());
-                            }, mouseX, mouseY);
+                            }, graphics.mouseX(), graphics.mouseY());
                 }
             }
 

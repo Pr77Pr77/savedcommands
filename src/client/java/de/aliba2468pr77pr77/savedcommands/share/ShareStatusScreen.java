@@ -102,7 +102,7 @@ public class ShareStatusScreen extends PopupScreen {
             }
 
             @Override
-            public void extractContent(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
+            public void extractContent(@NonNull GuiGraphicsExtractor graphics, boolean hovered) {
                 graphics.fill(getContentX(), getContentY(), getContentX() + getContentWidth(), getContentY() + getContentHeight(), 0x10FFFFFF);
 
                 Supplier<PlayerSkin> skinGetter = player.getKey()::getSkin;

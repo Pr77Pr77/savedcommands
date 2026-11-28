@@ -125,9 +125,9 @@ public class GlobalSettingsScreen extends Screen {
             }
 
             @Override
-            public void extractContent(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
+            public void extractContent(@NonNull GuiGraphicsExtractor graphics, boolean hovered) {
                 button.setY(getContentY());
-                button.extractRenderState(graphics, mouseX, mouseY, a);
+                button.extractRenderState(graphics);
             }
 
             @Override
@@ -168,7 +168,7 @@ public class GlobalSettingsScreen extends Screen {
             }
 
             @Override
-            public void extractContent(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
+            public void extractContent(@NonNull GuiGraphicsExtractor graphics, boolean hovered) {
                 graphics.text(
                         minecraft.font,
                         label,
@@ -178,7 +178,7 @@ public class GlobalSettingsScreen extends Screen {
                         true
                 );
                 editBox.setY(getContentY() + 10);
-                editBox.extractRenderState(graphics, mouseX, mouseY, a);
+                editBox.extractRenderState(graphics);
             }
 
             @Override

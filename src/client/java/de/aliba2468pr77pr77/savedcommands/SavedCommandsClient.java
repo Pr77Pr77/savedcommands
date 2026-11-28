@@ -11,6 +11,7 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.gui.narration.NarratedElementType;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
+import net.minecraft.client.gui.narration.NarrationTrigger;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.NonNull;
@@ -86,7 +87,7 @@ public class SavedCommandsClient implements ClientModInitializer {
         }
         return new NarratableEntry() {
             @Override
-            public NarratableEntry.@NonNull NarrationPriority narrationPriority() {
+            public @NonNull NarrationPriority narrationPriority(@NonNull NarrationTrigger narrationTrigger) {
                 return NarrationPriority.HOVERED;
             }
 

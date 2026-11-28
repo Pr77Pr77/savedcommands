@@ -107,7 +107,7 @@ public class SearchSuggestor {
 
     @Redirect(
             method = {
-                    "showSuggestions",
+                    "getScreenX",
                     "updateUsageInfo"
             },
             at = @At(

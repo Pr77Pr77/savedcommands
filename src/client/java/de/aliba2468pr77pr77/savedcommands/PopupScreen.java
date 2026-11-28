@@ -2,6 +2,7 @@ package de.aliba2468pr77pr77.savedcommands;
 
 import com.mojang.blaze3d.platform.cursor.CursorTypes;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -45,7 +46,7 @@ public abstract class PopupScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor ctx, int mouseX, int mouseY, float delta) {
+    public void extractRenderState(GuiGraphicsExtractor ctx) {
         calculateRectangle();
 
         int textWidth = this.font.width(title);
@@ -58,19 +59,23 @@ public abstract class PopupScreen extends Screen {
                 false
         );
 
-        super.extractRenderState(ctx, mouseX, mouseY, delta);
+        super.extractRenderState(ctx);
     }
 
     @Override
-    public void extractBackground(@NonNull GuiGraphicsExtractor context, int mouseX, int mouseY, float deltaTicks) {
+    public void extractBackground(@NonNull GuiGraphicsExtractor context) {
         if (parent == null) {
-            super.extractBackground(context, mouseX, mouseY, deltaTicks);
+            super.extractBackground(context);
         } else {
-            this.parent.extractBackground(context, -2147483648, -2147483648, deltaTicks);
-            this.parent.extractRenderState(context, -2147483648, -2147483648, deltaTicks);
+            GuiGraphicsExtractor fakeGraphics = new GuiGraphicsExtractor(
+                    this.minecraft,
+                    context.guiRenderState,
+                    Integer.MIN_VALUE, Integer.MIN_VALUE);
+            this.parent.extractBackground(fakeGraphics);
+            this.parent.extractRenderState(fakeGraphics);
             context.requestCursor(CursorTypes.ARROW);
             context.fill(0, 0, this.width, this.height, 0x88000000);
-            context.blitSprite(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, Identifier.withDefaultNamespace("popup/background"), popupX, popupY, popupW, popupH);
+            context.blitSprite(GuiPipeline.TEXTURED, Identifier.withDefaultNamespace("popup/background"), popupX, popupY, popupW, popupH);
         }
     }
 

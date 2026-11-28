@@ -207,7 +207,7 @@ public class SharePlayerSelectionScreen extends PopupScreen {
             }
 
             @Override
-            public void extractContent(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
+            public void extractContent(@NonNull GuiGraphicsExtractor graphics, boolean hovered) {
                 graphics.fill(getContentX(), getContentY(), getContentX() + getContentWidth(), getContentY() + getContentHeight(), 0x10FFFFFF);
 
                 Supplier<PlayerSkin> skinGetter = playerInfo::getSkin;
@@ -215,7 +215,7 @@ public class SharePlayerSelectionScreen extends PopupScreen {
                 graphics.text(minecraft.font, playerInfo.getProfile().name(), getContentX() + 4 + 24 + 4, getContentY() + (getContentHeight() - 8) / 2, 0xFFFFFFFF);
 
                 checkbox.setPosition(getContentX() + getContentWidth() - 30, getContentY() + (getContentHeight() - 17) / 2);
-                checkbox.extractContents(graphics, mouseX, mouseY, a);
+                checkbox.extractContents(graphics);
 
                 if (hovered) {
                     graphics.requestCursor(CursorTypes.POINTING_HAND);

@@ -221,8 +221,8 @@ public class EditVariableScreen extends PopupScreen {
     }
 
     @Override
-    public void extractRenderState(final @NonNull GuiGraphicsExtractor ctx, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(ctx, mouseX, mouseY, delta);
+    public void extractRenderState(final @NonNull GuiGraphicsExtractor ctx) {
+        super.extractRenderState(ctx);
 
         ctx.text(
                 this.font,

@@ -563,8 +563,8 @@ public class EditCommandScreen extends PopupScreen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor ctx, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(ctx, mouseX, mouseY, delta);
+    public void extractRenderState(GuiGraphicsExtractor ctx) {
+        super.extractRenderState(ctx);
 
         ctx.text(
                 this.font,
@@ -593,7 +593,7 @@ public class EditCommandScreen extends PopupScreen {
                 true
         );
 
-        commandSuggestor.extractRenderState(ctx, mouseX, mouseY);
+        commandSuggestor.extractRenderState(ctx);
     }
 
     @Override

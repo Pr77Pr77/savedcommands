@@ -354,9 +354,9 @@ public class SavedCommandsScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(@NonNull GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(context, mouseX, mouseY, delta);
-        commandSuggestor.extractRenderState(context, mouseX, mouseY);
+    public void extractRenderState(@NonNull GuiGraphicsExtractor context) {
+        super.extractRenderState(context);
+        commandSuggestor.extractRenderState(context);
     }
 
     public static String shortenTextIfNeeded(String text, int availableWidth, ChatFormatting formatting) {
@@ -486,14 +486,14 @@ public class SavedCommandsScreen extends Screen {
                     return false;
                 }
                 LOGGER.info("Clicked on command " + this.command);
-                minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+                minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
                 minecraft.gui.setScreen(null);
                 SavedCommandManager.sendCommandAndInsertVariables(commandManager.data.commands.get(indexDataList), null);
                 return true;
             }
 
             @Override
-            public void extractContent(@NonNull GuiGraphicsExtractor context, int mouseX, int mouseY, boolean hovered, float deltaTicks) {
+            public void extractContent(@NonNull GuiGraphicsExtractor context, boolean hovered) {
                 int x = this.getX() + 2;
                 int y = this.getY() + 2;
                 int entryHeight = this.getHeight() - 4;
@@ -518,29 +518,29 @@ public class SavedCommandsScreen extends Screen {
                     context.text(minecraft.font, Component.literal(shortenTextIfNeeded(this.command, entryWidth - 95, ChatFormatting.RESET)), textX, textY, 0xFFBBBBBB, true);
                 }
 
-                buttonExtractActions(context, mouseX, mouseY, hovered, deltaTicks);
+                buttonExtractActions(context, hovered);
             }
 
-            protected void buttonExtractActions(@NonNull GuiGraphicsExtractor context, int mouseX, int mouseY, boolean hovered, float deltaTicks) {
+            protected void buttonExtractActions(@NonNull GuiGraphicsExtractor context, boolean hovered) {
                 int y = this.getY() + 2;
                 int entryHeight = this.getHeight() - 4;
                 int entryWidth = this.getWidth();
 
                 shareButton.active = otherPlayersOnServer;
                 deleteButton.setPosition(entryWidth - 20, y + (entryHeight - 20) / 2);
-                deleteButton.extractRenderState(context, mouseX, mouseY, deltaTicks);
+                deleteButton.extractRenderState(context);
 
                 editButton.setPosition(entryWidth - 50, y + (entryHeight - 20) / 2);
-                editButton.extractRenderState(context, mouseX, mouseY, deltaTicks);
+                editButton.extractRenderState(context);
 
                 shareButton.setPosition(entryWidth - 80, y + (entryHeight - 20) / 2);
-                shareButton.extractRenderState(context, mouseX, mouseY, deltaTicks);
+                shareButton.extractRenderState(context);
 
                 if (hovered && !deleteButton.isHovered()
                         && !editButton.isHovered()
                         && !shareButton.isHovered()) {
                     context.setTooltipForNextFrame(command.charAt(0) == '/' ?
-                            Component.translatable("screen.savedcommands.sendcommandfromlist") : Component.translatable("screen.savedcommands.sendchatfromlist"), mouseX, mouseY);
+                            Component.translatable("screen.savedcommands.sendcommandfromlist") : Component.translatable("screen.savedcommands.sendchatfromlist"), context.mouseX(), context.mouseY());
                     context.requestCursor(CursorTypes.POINTING_HAND);
                 }
             }
@@ -631,7 +631,7 @@ public class SavedCommandsScreen extends Screen {
             }
 
             @Override
-            public void extractContent(@NonNull GuiGraphicsExtractor context, int mouseX, int mouseY, boolean hovered, float deltaTicks) {
+            public void extractContent(@NonNull GuiGraphicsExtractor context, boolean hovered) {
                 int x = this.getX() + 2;
                 int y = this.getY() + 2;
                 int entryHeight = this.getHeight() - 4;
@@ -655,10 +655,10 @@ public class SavedCommandsScreen extends Screen {
 
                 if (customCategory != null && buttonExtraction) {
                     deleteButton.setPosition(entryWidth - 20, y + (entryHeight - 20) / 2);
-                    deleteButton.extractRenderState(context, mouseX, mouseY, deltaTicks);
+                    deleteButton.extractRenderState(context);
 
                     editButton.setPosition(entryWidth - 50, y + (entryHeight - 20) / 2);
-                    editButton.extractRenderState(context, mouseX, mouseY, deltaTicks);
+                    editButton.extractRenderState(context);
                 }
             }
 

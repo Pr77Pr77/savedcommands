@@ -3,9 +3,9 @@ package de.aliba2468pr77pr77.savedcommands;
 import com.mojang.blaze3d.platform.cursor.CursorTypes;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.WidgetSprites;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -43,13 +43,13 @@ public class TextFieldPlaceholderAlways extends EditBox {
     }
 
     @Override
-    public void extractWidgetRenderState(final @NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
+    public void extractWidgetRenderState(final @NonNull GuiGraphicsExtractor graphics) {
         if (this.isVisible() && this.placeholder != null && this.getValue().isEmpty()) {
             int placeholderX = getX() + (centered ? (getWidth() - font.width(placeholder)) / 2 : (isBordered() ? 4 : 0));
             int placeholderY = isBordered() ? getY() + (height - 8) / 2 : getY();
             if (isBordered()) {
                 Identifier identifier = new WidgetSprites(Identifier.withDefaultNamespace("widget/text_field"), Identifier.withDefaultNamespace("widget/text_field_highlighted")).get(this.isActive(), this.isFocused());
-                graphics.blitSprite(RenderPipelines.GUI_TEXTURED, identifier, getX(), getY(), getWidth(), getHeight());
+                graphics.blitSprite(GuiPipeline.TEXTURED, identifier, getX(), getY(), getWidth(), getHeight());
             }
 
             graphics.text(font, placeholder, placeholderX, placeholderY, -2039584, true);
@@ -62,7 +62,7 @@ public class TextFieldPlaceholderAlways extends EditBox {
                 graphics.requestCursor(CursorTypes.IBEAM);
             }
         } else {
-            super.extractWidgetRenderState(graphics, mouseX, mouseY, deltaTicks);
+            super.extractWidgetRenderState(graphics);
         }
     }
 }
